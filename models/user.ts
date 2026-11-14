@@ -1,11 +1,36 @@
-const mongoose = require('mongoose');
-const tgUser = require('./tgUser');
-const userPreferences = require('./userPreferences');
-const { google } = require('googleapis');
+import { Schema, model, connect } from 'mongoose';
 
-const Schema = mongoose.Schema;
+import tgUser from './tgUser.js';
+import userPreferences from './userPreferences.js';
+import { google } from 'googleapis';
 
-const userSchema = new Schema({
+interface userSchema {
+    username: string,
+    email: string,
+    name: string,
+    lastName: string,
+    password: string,
+    roles: [string],
+    isActive: Boolean,
+    lastActive: Date,
+    phoneNumber: string,
+    telegramId: Schema.Types.ObjectId,
+    googleTokens: Object,
+    channelId: string,
+    channelExpiry: Date,
+    channelRefreshToken: string,
+    avatar: string,
+    isBlocked: Boolean,
+    userBio: string,
+    isVerified: Boolean,
+    isDeleted: Boolean,
+    userPreferences: Schema.Types.ObjectId,
+    createdAt: Date,
+    updatedAt: Date,
+    setActiveStatus: Function
+}
+
+const userSchema = new Schema<userSchema>({
     username: {
         type: String,
         required: true,
@@ -103,7 +128,10 @@ const userSchema = new Schema({
     }
 });
 
-userSchema.methods.setActiveStatus = function (activeStatus) {
+
+
+
+userSchema.methods.setActiveStatus = function (activeStatus:boolean) {
     this.isActive = activeStatus;
     this.lastActive = Date.now();
     return this.save();
@@ -134,7 +162,7 @@ userSchema.methods.verifyUser = function () {
     return this.save();
 }
 
-userSchema.methods.updateUser = async function (data) {
+userSchema.methods.updateUser = async function (data:any) {
     const { name, lastName, email, phoneNumber, telegramId, userBio } = data;
 
     this.name = name || this.name;
@@ -152,7 +180,7 @@ userSchema.methods.updateUser = async function (data) {
 
 userSchema.statics.saveTokens = function (userId, tokens) {
     return this.findByIdAndUpdate(userId, { googleTokens: tokens })
-        .then(user => {
+        .then((user:userSchema) => {
             if (!user) {
                 console.log('User not found for token saving');
                 return null;
@@ -181,4 +209,4 @@ userSchema.statics.clearTokens = function (userId) {
     });
 }
 
-module.exports = mongoose.model('User', userSchema);
+export default model('User', userSchema);

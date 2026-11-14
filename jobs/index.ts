@@ -4,9 +4,9 @@ const defineJobReminders = require('./definitions/reminders');
 const defineJobRenewChannels = require('./definitions/renewChannels');
 const mongoose = require('mongoose');
 
-var agenda;
+var agenda:any;
 
-async function initJobs() {
+export async function initJobs() {
 
     agenda = Agenda.initAgenda();
     // console.log('agenda initialized', agenda);
@@ -35,13 +35,13 @@ async function initJobs() {
 }
 
 // Graceful shutdown — important so Agenda can finish running jobs
-async function stopJobs() {
+export async function stopJobs() {
     await agenda.stop();
     await mongoose.disconnect();
     process.exit(0);
 }
 
-const getAgenda = () => {
+export const getAgenda = () => {
     console.log('Getting agenda instance');
     if (!agenda) throw new Error('Agenda not initialized.');
     return agenda;

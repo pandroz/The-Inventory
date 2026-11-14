@@ -1,10 +1,13 @@
-const { generateToken } = require('../middleware/csrf');
-const Item = require('../models/item');
-const ToDo = require('../models/todo');
-const ShoppingManager = require('../models/shoppingManager');
-const User = require('../models/user');
+import { type Request, type Response, type NextFunction } from "express";
 
-exports.getDashboard = async (req, res, next) => {
+
+import { generateToken } from '#middleware/csrf.js';
+import Item from '#models/item.js';
+import ToDo from '#models/todo.js';
+import ShoppingManager from '#models/shoppingManager.js';
+import User from '#models/user.js';
+
+exports.getDashboard = async (req:Request, res:Response, next:NextFunction) => {
     const csrfToken = generateToken(req, res);
 
     const lowStockItems = await Item.find({

@@ -1,9 +1,19 @@
-const e = require('connect-flash');
-const mongoose = require('mongoose');
+import { Schema, model } from 'mongoose';
 
-const Schema = mongoose.Schema;
+interface UserSchema {
+    userId: Schema.Types.ObjectId,
+    language: string,
+    dailyReportSubscription: boolean,
+    telegramNotifications: boolean,
+    emailNotifications: boolean,
+    todoReminders: boolean,
+    shoppingNotifications: boolean,
+    lowStockAlerts: boolean,
+    theme: string,
+    updatedAt: Date
+};
 
-const userSchema = new Schema({
+const userSchema = new Schema<UserSchema>({
     userId: {
         type: Schema.Types.ObjectId,
         ref: 'User',
@@ -49,7 +59,7 @@ const userSchema = new Schema({
     }
 });
 
-userSchema.methods.updatePreferences = function (preferences) {
+userSchema.methods.updatePreferences = function (preferences:any) {
     const { language, emailNotifications, dailyReportSubscription, telegramNotifications, todoReminders, shoppingNotifications, lowStockAlerts, theme } = preferences;
 
     this.language = language || this.language;
@@ -65,4 +75,5 @@ userSchema.methods.updatePreferences = function (preferences) {
     return this.save();
 }
 
-module.exports = mongoose.model('UserPreferences', userSchema);
+// module.exports = model('UserPreferences', userSchema);
+export default model('UserPreferences', userSchema);

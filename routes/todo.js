@@ -2,7 +2,7 @@ const express = require('express');
 
 const todoController = require('../controllers/todo');
 const isAuth = require('../middleware/isAuth');
-const { csrfProtection } = require('../middleware/csrf');
+const { doubleCsrfProtection } = require('../middleware/csrf');
 
 const router = express.Router();
 
@@ -10,12 +10,12 @@ const router = express.Router();
 router.get('/', isAuth, todoController.getTodo);
 
 // POST
-router.post('/add-todo', isAuth, csrfProtection, todoController.addTodo);
+router.post('/add-todo', isAuth, doubleCsrfProtection, todoController.addTodo);
 
-router.post('/delete-todo', isAuth, csrfProtection, todoController.deleteTodo);
+router.post('/delete-todo', isAuth, doubleCsrfProtection, todoController.deleteTodo);
 
-router.post('/todo-status', isAuth, csrfProtection, todoController.updateStatus);
+router.post('/todo-status', isAuth, doubleCsrfProtection, todoController.updateStatus);
 
-router.post('/filter-todos', isAuth, csrfProtection, todoController.filterTodos);
+router.post('/filter-todos', isAuth, doubleCsrfProtection, todoController.filterTodos);
 
 module.exports = router;

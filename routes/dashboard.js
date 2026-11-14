@@ -2,7 +2,7 @@ const express = require('express');
 
 const dashboardController = require('../controllers/dashboard');
 const isAuth = require('../middleware/isAuth');
-const { csrfProtection } = require('../middleware/csrf');
+const { doubleCsrfProtection } = require('../middleware/csrf');
 
 const router = express.Router();
 

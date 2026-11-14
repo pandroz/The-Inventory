@@ -1,4 +1,4 @@
-const { doubleCsrf } = require('csrf-csrf');
+import { doubleCsrf } from 'csrf-csrf';
 
 const CSRF_SECRET = process.env.CSRF_SECRET;
 
@@ -6,7 +6,7 @@ if (!CSRF_SECRET || CSRF_SECRET.length < 32) {
     throw new Error('CSRF_SECRET must be defined and at least 32 characters long');
 }
 
-const {
+export const {
     generateToken,
     validateRequest,
     doubleCsrfProtection,
@@ -30,9 +30,3 @@ const {
         return token;
     },
 });
-
-module.exports = {
-    generateToken,
-    validateRequest,
-    csrfProtection: doubleCsrfProtection,
-};

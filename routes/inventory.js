@@ -2,7 +2,7 @@ const express = require('express');
 
 const inventoryController = require('../controllers/inventory');
 const isAuth = require('../middleware/isAuth');
-const { csrfProtection } = require('../middleware/csrf');
+const { doubleCsrfProtection } = require('../middleware/csrf');
 
 const router = express.Router();
 
@@ -14,13 +14,13 @@ router.get('/edit-item/:itemId', isAuth, inventoryController.getEditItemPage);
 
 
 // POST
-router.post('/add-item', isAuth, csrfProtection, inventoryController.postAddItem);
+router.post('/add-item', isAuth, doubleCsrfProtection, inventoryController.postAddItem);
 
-router.post('/delete-item', isAuth, csrfProtection, inventoryController.postDeleteItem);
+router.post('/delete-item', isAuth, doubleCsrfProtection, inventoryController.postDeleteItem);
 
-router.post('/edit-item', isAuth, csrfProtection, inventoryController.postEditItem);
+router.post('/edit-item', isAuth, doubleCsrfProtection, inventoryController.postEditItem);
 
-router.post('/edit-quantity', isAuth, csrfProtection, inventoryController.postEditQuantity);
+router.post('/edit-quantity', isAuth, doubleCsrfProtection, inventoryController.postEditQuantity);
 
 
 module.exports = router;

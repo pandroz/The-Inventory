@@ -30,7 +30,7 @@ app.set('view engine', 'ejs');
 app.set('views', 'views');
 
 // ROUTES
-const authRoutes = require('./routes/auth');
+const authRoutes = require('./routes/authRouter');
 const webhookRoutes = require('./routes/webhook');
 const inventoryRoutes = require('./routes/inventory');
 const todoRoutes = require('./routes/todo');

@@ -1,4 +1,4 @@
-const express = require('express');
+import express from 'express';
 
 const authController = require('../controllers/auth');
 const isAuth = require('../middleware/isAuth');

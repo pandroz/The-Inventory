@@ -3,10 +3,19 @@
   "version": "1.0.0",
   "description": "Gestione inventario della spesa",
   "main": "app.js",
+  "type": "module",
   "scripts": {
-    "start": "node app.js",
+    "start": "node --env-file .env dist/index.js",
     "startDev": "nodemon app.js",
-    "generate-secret": "node -e \"console.log('NEW_SECRET=' + require('crypto').randomBytes(32).toString('hex'))\""
+    "generate-secret": "node -e \"console.log('NEW_SECRET=' + require('crypto').randomBytes(32).toString('hex'))\"",
+    "dev": "tsx --env-file .env --watch ./index.ts",
+    "build": "tsc",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "Pandro",
   "license": "ISC",
@@ -15,6 +24,12 @@
   },
   "dependencies": {
     "@agendajs/mongo-backend": "^3.2.0",
+    "@tsconfig/node22": "^22.0.6",
+    "@types/connect-flash": "^0.0.40",
+    "@types/connect-mongodb-session": "^2.4.8",
+    "@types/express": "^5.0.6",
+    "@types/express-session": "^1.19.0",
+    "@types/node": "^26.6.6",
     "agenda": "^6.2.3",
     "argon2": "^0.44.0",
     "axios": "^1.13.4",
@@ -33,7 +48,14 @@
     "moment": "^2.30.1",
     "mongoose": "^9.1.3",
     "node-html-parser": "^7.0.2",
-    "nodemailer": "^8.0.1",
-    "telegraf": "^4.16.3"
+    "nodemailer": "^10.5.0",
+    "prettier": "^3.9.10",
+    "prettier-plugin-ejs": "^1.0.3",
+    "telegraf": "^4.16.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "imports": {
+    "#*": "./*"
   }
 }
