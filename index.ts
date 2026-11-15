@@ -14,7 +14,7 @@ import flash from 'connect-flash';
 import dotenv from 'dotenv';
 dotenv.config();
 
-import user from "#models/user.js";
+import user from "#models/userModel.js";
 import tgBot from "#services/telegramBot.js";
 
 import { initJobs, stopJobs, getAgenda } from "#jobs/index.js"

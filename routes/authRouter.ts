@@ -1,8 +1,9 @@
 import express from 'express';
+import { Request, Response, NextFunction } from 'express';
 
-const authController = require('../controllers/auth');
-const isAuth = require('../middleware/isAuth');
-const csrfModule = require('../middleware/csrf');
+import authController from '#controllers/authController.js';
+import { isAuth } from '#middleware/isAuth.js';
+import * as csrfModule from '#middleware/csrf.js';
 
 const router = express.Router();
 
@@ -19,13 +20,13 @@ router.get('/auth-check', isAuth, authController.authCheck);
 
 
 // POSTs
-router.post('/login', csrfModule.csrfProtection, authController.postLogin);
+router.post('/login', csrfModule.doubleCsrfProtection, authController.postLogin);
 
-router.post('/logout', isAuth, csrfModule.csrfProtection, authController.postLogout);
+router.post('/logout', isAuth, csrfModule.doubleCsrfProtection, authController.postLogout);
 
-router.post('/register', csrfModule.csrfProtection, authController.postRegister);
+router.post('/register', csrfModule.doubleCsrfProtection, authController.postRegister);
 
-router.use((err, req, res, next) => {
+router.use((err: any, req: Request, res: Response, next: NextFunction) => {
     if (err.code === 'EBADCSRFTOKEN') {
         return req.session.destroy(err => {
             try {
@@ -43,3 +44,4 @@ router.use((err, req, res, next) => {
 });
 
 module.exports = router;
+export default router;

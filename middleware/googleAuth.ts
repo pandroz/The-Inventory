@@ -1,4 +1,4 @@
-const { google } = require('googleapis');
+import { google } from 'googleapis';
 
 const oauth2Client = new google.auth.OAuth2(
     process.env.GOOGLE_CLIENT_ID,
@@ -7,7 +7,7 @@ const oauth2Client = new google.auth.OAuth2(
 );
 
 // Call this before every API request instead of setCredentials directly
-async function getAuthenticatedClient(tokens) {
+export async function getAuthenticatedClient(tokens:any) {
     oauth2Client.setCredentials(tokens);
 
     // Check if the access token is expired or about to expire (within 5 min)
@@ -24,4 +24,4 @@ async function getAuthenticatedClient(tokens) {
     return { client: oauth2Client, newTokens: null };
 }
 
-module.exports = { oauth2Client, getAuthenticatedClient };
+export default { oauth2Client, getAuthenticatedClient };

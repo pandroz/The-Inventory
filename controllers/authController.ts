@@ -3,9 +3,9 @@ import { generateToken } from "#middleware/csrf.js";
 import { type Request, type Response, type NextFunction } from "express";
 
 
-import User from "#models/user.js";
+import User from "#models/userModel.js";
 
-exports.getLogin = (req: Request, res: Response, next: NextFunction) => {
+export const getLogin = (req: Request, res: Response, next: NextFunction) => {
 	const csrfToken = generateToken(req, res);
 	res.render("auth/login", {
 		pageTitle: "Login - Pandro's Home",
@@ -16,7 +16,7 @@ exports.getLogin = (req: Request, res: Response, next: NextFunction) => {
 	});
 };
 
-exports.getRegister = (req: Request, res: Response, next: NextFunction) => {
+export const getRegister = (req: Request, res: Response, next: NextFunction) => {
 	const csrfToken = generateToken(req, res);
 
 	res.render("auth/register", {
@@ -27,7 +27,7 @@ exports.getRegister = (req: Request, res: Response, next: NextFunction) => {
 	});
 };
 
-exports.postLogin = (req: Request, res: Response, next: NextFunction) => {
+export const postLogin = (req: Request, res: Response, next: NextFunction) => {
 	User.findOne({
 		$or: [{ username: req.body.username_or_email }, { email: req.body.username_or_email }],
 	}).then((user) => {
@@ -52,7 +52,7 @@ exports.postLogin = (req: Request, res: Response, next: NextFunction) => {
 	});
 };
 
-exports.postLogout = (req: Request, res: Response, next: NextFunction) => {
+export const postLogout = (req: Request, res: Response, next: NextFunction) => {
 	User.findById(req.session.userId)
 		.then((user) => {
 			if (user) {
@@ -67,7 +67,7 @@ exports.postLogout = (req: Request, res: Response, next: NextFunction) => {
 	});
 };
 
-exports.postRegister = (req: Request, res: Response, next: NextFunction) => {
+export const postRegister = (req: Request, res: Response, next: NextFunction) => {
 	const username = req.body.username;
 	const email = req.body.email;
 	const password = req.body.password;
@@ -103,10 +103,20 @@ exports.postRegister = (req: Request, res: Response, next: NextFunction) => {
 		});
 };
 
-exports.authCheck = (req: Request, res: Response, next: NextFunction) => {
+export const authCheck = (req: Request, res: Response, next: NextFunction) => {
 	if (req.session && req.session.userId) {
 		return res.status(200).json({ message: "Session active" });
 	} else {
 		return res.status(401).json({ message: "Session expired" });
 	}
+};
+
+
+export default {
+	getLogin,
+	getRegister,
+	postLogin,
+	postLogout,
+	postRegister,
+	authCheck,
 };

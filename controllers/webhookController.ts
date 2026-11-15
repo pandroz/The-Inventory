@@ -1,8 +1,14 @@
-const { listEvents } = require('../services/googleCalendar');
-const Event = require('../models/event');
-const User = require('../models/user');
+import { Request, Response } from 'express';
+import { listEvents } from '#services/googleCalendar.js';
+import Event from '#models/event.js';
+import User from '#models/userModel.js';
 
-exports.handleCalendarWebhook = async (req, res) => {
+import _ from 'lodash';
+
+
+
+
+export const handleCalendarWebhook = async (req:Request, res:Response) => {
 
     console.log('Webhook received');
 
@@ -26,16 +32,21 @@ exports.handleCalendarWebhook = async (req, res) => {
         try {
             // Find the user this channel belongs to
             // (you stored channelId → userId when registering)
-            const channelId = req.headers['x-goog-channel-id'];
-            const user = await User.findByChannelId(channelId);
+            let channelId = req.headers['x-goog-channel-id'] || '';
+            if (_.isArray(channelId)) {
+                channelId = channelId[0]; // If it's an array, take the first element
+            }
+            const user = await User.findOne({ channelId });
             if (!user) return;
 
             // Use the stored syncToken to only fetch what changed
-            const response = await listEvents(user.tokens, user.syncToken);
+            const response = await listEvents(user, user.channelRefreshToken);
             const { items, nextSyncToken } = response.data;
 
             // Save the new syncToken for next time
-            await User.updateSyncToken(user.id, nextSyncToken);
+            if (nextSyncToken) {
+                await User.updateOne({ _id: user._id }, { channelRefreshToken: nextSyncToken });
+            }
 
             // Upsert each changed event
             for (const googleEvent of items) {
@@ -59,3 +70,5 @@ exports.handleCalendarWebhook = async (req, res) => {
         }
     }
 };
+
+export default { handleCalendarWebhook };

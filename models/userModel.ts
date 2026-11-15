@@ -1,10 +1,10 @@
-import { Schema, model, connect } from 'mongoose';
+import { Schema, model, connect, Model } from 'mongoose';
 
 import tgUser from './tgUser.js';
 import userPreferences from './userPreferences.js';
 import { google } from 'googleapis';
 
-interface userSchema {
+export interface userSchema {
     username: string,
     email: string,
     name: string,
@@ -27,7 +27,7 @@ interface userSchema {
     userPreferences: Schema.Types.ObjectId,
     createdAt: Date,
     updatedAt: Date,
-    setActiveStatus: Function
+    calendarId: string
 }
 
 const userSchema = new Schema<userSchema>({
@@ -125,6 +125,10 @@ const userSchema = new Schema<userSchema>({
     updatedAt: {
         type: Date,
         default: Date.now
+    },
+    calendarId: {
+        type: String,
+        default: 'primary'
     }
 });
 
@@ -209,4 +213,19 @@ userSchema.statics.clearTokens = function (userId) {
     });
 }
 
-export default model('User', userSchema);
+interface userModel extends Model<userSchema> {
+    saveTokens: (userId: string, tokens: Object) => Promise<userSchema | null>;
+    findChannelsExpiringWithin: (timeframeMs: number) => Promise<userSchema[]>;
+    clearTokens: (userId: string) => Promise<userSchema | null>;
+    setActiveStatus: (activeStatus: boolean) => Promise<userSchema>;
+    blockUser: () => Promise<userSchema>;
+    unblockUser: () => Promise<userSchema>;
+    deleteUser: () => Promise<userSchema>;
+    restoreUser: () => Promise<userSchema>;
+    verifyUser: () => Promise<userSchema>;
+    updateUser: (data: any) => Promise<userSchema>;
+    findByChannelId: (channelId: string) => Promise<userSchema | null>;
+    updateSyncToken: (userId: string, syncToken: string) => Promise<userSchema | null>;
+}
+
+export default model<userSchema>('User', userSchema) as userModel;

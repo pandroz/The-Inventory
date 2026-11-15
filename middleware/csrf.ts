@@ -21,10 +21,6 @@ export const {
     },
     size: 64,
     ignoredMethods: ["GET", "HEAD", "OPTIONS"],
-    getSessionIdentifier: (req) => {
-        const sessionId = req.sessionID || "";
-        return sessionId;
-    },
     getTokenFromRequest: (req) => {
         const token = req.body._csrf || req.headers['x-csrf-token'];
         return token;

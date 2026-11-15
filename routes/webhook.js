@@ -1,7 +1,7 @@
-const express = require('express');
+import express from 'express';
 const router = express.Router();
-const webhookController = require('../controllers/webhook');
+import webhookController from '#controllers/webhookController.js';
 
 router.post('/calendar', webhookController.handleCalendarWebhook);
 
-module.exports = router;
+export default router;
