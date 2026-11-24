@@ -1,17 +1,17 @@
 import { Schema, model } from "mongoose";
 
 interface shoppingListSchema {
-	itemName: String;
-	itemQty: Number;
+	itemName: string;
+	itemQty: number;
 	item: Schema.Types.ObjectId;
-	forceBuy: Boolean;
-	isBought: Boolean;
+	forceBuy: boolean;
+	isBought: boolean;
 	userId: Schema.Types.ObjectId;
 	createdAt: Date;
 	updatedAt: Date;
 }
 
-const shoppingListSchema = new Schema({
+const shoppingListSchema = new Schema<shoppingListSchema>({
 	itemName: {
 		type: String,
 		required: true,
@@ -50,4 +50,4 @@ const shoppingListSchema = new Schema({
 	},
 });
 
-export default model("shoppingList", shoppingListSchema);
+export default model("ShoppingList", shoppingListSchema);

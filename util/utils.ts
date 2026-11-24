@@ -1,13 +1,16 @@
-const _ = require('lodash');
+import _ from 'lodash';
+import ShoppingManager from "#models/shoppingManager.js";
 
-exports.formatShoppingList = (items) => {
+type ShoppingManagerDoc = InstanceType<typeof ShoppingManager>;
+
+export const formatShoppingList = (items: Array<ShoppingManagerDoc>) => {
     if (items.length === 0) {
         return '🛒 Your shopping list is empty!';
     }
 
     let message = '╔══════🛒 Shopping List ═════╗\n\n';
 
-    items.forEach((item, index) => {
+    items.forEach((item: ShoppingManagerDoc, index: number) => {
         message += `  ${index + 1}│ <b>${item.itemName}</b>\n`;
         message += `   ╰─ Quantità: <code>${item.itemQty}</code>\n\n`;
     });
@@ -16,4 +19,8 @@ exports.formatShoppingList = (items) => {
     message += `📦 Totale: <b>${items.length}</b> cose da comprare`;
 
     return message;
+}
+
+export default {
+    formatShoppingList
 }

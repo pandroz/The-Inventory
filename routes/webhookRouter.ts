@@ -1,6 +1,7 @@
 import express from 'express';
-const router = express.Router();
 import webhookController from '#controllers/webhookController.js';
+
+const router = express.Router();
 
 router.post('/calendar', webhookController.handleCalendarWebhook);
 

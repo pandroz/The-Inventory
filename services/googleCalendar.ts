@@ -1,6 +1,6 @@
 import { google } from 'googleapis';
 import { getAuthenticatedClient } from '#middleware/googleAuth.js';
-import User from '#models/userModel.js';
+import User from '#models/user.js';
 
 type UserDoc = InstanceType<typeof User>;
 

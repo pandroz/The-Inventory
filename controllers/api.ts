@@ -1,8 +1,9 @@
-const _ = require("lodash");
-const axios = require("axios");
-const HTMLParser = require("node-html-parser");
+import _ from "lodash";
+import axios from "axios";
+import HTMLParser from "node-html-parser";
+import { type Request, type Response, type NextFunction } from "express";
 
-exports.searchImagesParse = async (req, res, next) => {
+export const searchImagesParse = async (req: Request, res: Response, next: NextFunction) => {
 	const query = req.query.q;
 	console.log("Query:", query);
 
@@ -10,7 +11,7 @@ exports.searchImagesParse = async (req, res, next) => {
 		return res.status(400).json({ error: "Query required" });
 	}
 
-	axios.get(`https://www.google.com/search?q=${encodeURIComponent(query)}&tbm=isch`)
+	axios.get(`https://www.google.com/search?q=${encodeURIComponent(query as string)}&tbm=isch`)
         .then((response) => {
 			const root = HTMLParser.parse(_.toString(response.data));
 			const images = root.querySelectorAll("img");
@@ -25,7 +26,12 @@ exports.searchImagesParse = async (req, res, next) => {
 		});
 };
 
-exports.barcode = async (req, res, next) => {
+export const barcode = async (req: Request, res: Response, next: NextFunction) => {
+	interface BarcodeResponseBody {
+		itemName?: string;
+		imageUrl?: string;
+	}
+
 	const barcode = req.body.barcode;
 	const format = req.body.format;
 
@@ -39,7 +45,7 @@ exports.barcode = async (req, res, next) => {
 	axios.get(`https://world.openfoodfacts.org/api/v0/product/${barcode}.json`)
     .then((response) => {
         let status = response.data.status;
-        let resObj = {};
+        let resObj: BarcodeResponseBody = {};
 
         if(status == 1) {
             let productData = response.data.product;
@@ -48,8 +54,15 @@ exports.barcode = async (req, res, next) => {
             resObj.itemName = _.get(productData, "product_name_it", _.get(productData, "product_name", ''));
             resObj.imageUrl = _.get(productData, "image_url", '');
 
+			res.status(200).json(resObj);
+        } else {
+            res.status(404).json({ error: "Product not found" });
         }
-
-        res.status(200).json(resObj);
+		
     });
 };
+
+export default {
+	searchImagesParse,
+	barcode,
+}

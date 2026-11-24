@@ -3,7 +3,7 @@ import { generateToken } from "#middleware/csrf.js";
 import { type Request, type Response, type NextFunction } from "express";
 
 
-import User from "#models/userModel.js";
+import User from "#models/user.js";
 
 export const getLogin = (req: Request, res: Response, next: NextFunction) => {
 	const csrfToken = generateToken(req, res);
@@ -54,7 +54,7 @@ export const postLogin = (req: Request, res: Response, next: NextFunction) => {
 
 export const postLogout = (req: Request, res: Response, next: NextFunction) => {
 	User.findById(req.session.userId)
-		.then((user) => {
+		.then((user: any) => {
 			if (user) {
 				user.setActiveStatus(false);
 			}

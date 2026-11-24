@@ -1,8 +1,8 @@
-const express = require('express');
+import express from 'express';
 
-const inventoryController = require('../controllers/inventory');
-const isAuth = require('../middleware/isAuth');
-const { doubleCsrfProtection } = require('../middleware/csrf');
+import inventoryController from '#controllers/inventoryController.js';
+import { isAuth } from '#middleware/isAuth.js';
+import { doubleCsrfProtection } from '#middleware/csrf.js';
 
 const router = express.Router();
 
@@ -23,5 +23,5 @@ router.post('/edit-item', isAuth, doubleCsrfProtection, inventoryController.post
 router.post('/edit-quantity', isAuth, doubleCsrfProtection, inventoryController.postEditQuantity);
 
 
-module.exports = router;
+export default router;
 

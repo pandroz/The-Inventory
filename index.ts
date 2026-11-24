@@ -14,7 +14,7 @@ import flash from 'connect-flash';
 import dotenv from 'dotenv';
 dotenv.config();
 
-import user from "#models/userModel.js";
+import user from "#models/user.js";
 import tgBot from "#services/telegramBot.js";
 
 import { initJobs, stopJobs, getAgenda } from "#jobs/index.js"
@@ -34,12 +34,12 @@ app.set('view engine', 'ejs');
 app.set('views', 'views');
 
 import authRoutes from '#routes/authRouter.js';
-import webhookRoutes from '#routes/webhook.js';
-import inventoryRoutes from '#routes/inventory.js';
-import todoRoutes from '#routes/todo.js';
-import shoppingManagerRoutes from '#routes/shoppingManager.js';
-import apiRoutes from '#routes/api.js';
-import errorRoutes from '#routes/error.js';
-import userRoutes from '#routes/user.js';
-import calendarRoutes from '#routes/calendar.js';
+import webhookRoutes from '#routes/webhookRouter.js';
+import inventoryRoutes from '#routes/inventoryRouter.js';
+import todoRoutes from '#routes/todoRouter.js';
+import shoppingManagerRoutes from '#routes/shoppingManagerRouter.js';
+import apiRoutes from '#routes/apiRouter.js';
+import errorRoutes from '#routes/errorRouter.js';
+import userRoutes from '#routes/userRouter.js';
+// import calendarRoutes from '#routes/calendar.js';
 import dashboardRoutes from '#routes/dashboard.js';

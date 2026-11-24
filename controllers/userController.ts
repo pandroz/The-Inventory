@@ -1,28 +1,33 @@
-const User = require('../models/user');
-const UserPreferences = require('../models/userPreferences');
-const Item = require('../models/item');
-const Todo = require('../models/todo');
-const ShoppingList = require('../models/shoppingManager');
-const TgUser = require('../models/tgUser');
-const argon2 = require('argon2');
+import User from '#models/user.js';
+import UserPreferences from '#models/userPreferences.js';
+import Item from '#models/item.js';
+import Todo from '#models/todo.js';
+import ShoppingList from '#models/shoppingManager.js';
+import TgUser from '#models/tgUser.js';
+import argon2 from 'argon2';
 
-const { generateToken } = require('../middleware/csrf');
+import { generateToken } from '#middleware/csrf.js';
 
-exports.getProfile = (req, res, next) => {
+import { type Request, type Response, type NextFunction  } from 'express';
+import { ObjectId } from 'mongoose';
+
+export const getProfile = (req: RequestWithUser, res: Response, next: NextFunction) => {
     User.findById(req.session.userId)
-        .populate('telegramId')
-        .populate('userPreferences')
+        .populate<{ telegramId: TgUserDoc }>('telegramId')
+        .populate<{ userPreferences: UserPreferencesDoc}>('userPreferences')
         .then(async user => {
             if (!user) {
                 return res.redirect('/login');
             }
 
+            const userId = user._id as unknown as ObjectId;
+
             if (!user.userPreferences) {
-                const userPreferences = new UserPreferences({
+                const userPreferences:UserPreferencesDoc = new UserPreferences({
                     userId: user._id
                 });
                 await userPreferences.save();
-                user.userPreferences = userPreferences._id;
+                user.userPreferences = userPreferences;
                 await user.save();
             }
 
@@ -33,16 +38,19 @@ exports.getProfile = (req, res, next) => {
                 user: user,
                 telegramUserError: req.flash('telegramUserError'),
                 stats: {
-                    itemAmount: await Item.countDocuments({ userId: req.user._id }),
-                    todoAmount: await Todo.countDocuments({ userId: req.user._id }),
-                    shoppingListAmount: await ShoppingList.countDocuments({ userId: req.user._id })
+                    itemAmount: await Item.countDocuments({ userId: userId }),
+                    todoAmount: await Todo.countDocuments({ userId: userId }),
+                    shoppingListAmount: await ShoppingList.countDocuments({ userId: userId })
                 }
+                /*
+                let totalItems = await Item.countDocuments({ userId: userId as ObjectId });
+                */
             });
         })
         .catch(err => console.log(err));
 };
 
-exports.editProfile = async (req, res, next) => {
+export const editProfile = async (req: RequestWithUser, res: Response, next: NextFunction) => {
     const telegramUsername = req.body.telegramUsername;
 
     let tgUser = await TgUser.findOne({
@@ -56,11 +64,12 @@ exports.editProfile = async (req, res, next) => {
         try {
             req.body.telegramId = tgUser ? tgUser._id : null;
             User.findById(req.session.userId)
-                .then(user => {
+                .then((user) => {
                     if (!user) {
                         return res.redirect('/login');
+                    } else {
+                        user.updateUser(req.body);
                     }
-                    user.updateUser(req.body);
                 })
                 .catch(err => console.log(err));
         } catch (err) {
@@ -72,8 +81,8 @@ exports.editProfile = async (req, res, next) => {
     }
 };
 
-exports.editPreferences = (req, res, next) => {
-    UserPreferences.findById(req.user.userPreferences)
+export const editPreferences = (req: RequestWithUser, res: Response, next: NextFunction) => {
+    UserPreferences.findById(req.user?.userPreferences)
         .then(userPref => {
             if (userPref) {
                 userPref.updatePreferences(req.body);
@@ -83,7 +92,7 @@ exports.editPreferences = (req, res, next) => {
         .catch(err => console.log(err));
 }
 
-exports.postChangePassword = (req, res, next) => {
+export const postChangePassword = (req: RequestWithUser, res: Response, next: NextFunction) => {
     const { currentPassword, newPassword, confirmNewPassword } = req.body;
 
     if (!currentPassword || !newPassword || !confirmNewPassword) {
@@ -121,4 +130,11 @@ exports.postChangePassword = (req, res, next) => {
             });
         })
         .catch(err => console.log(err));
+}
+
+export default {
+    getProfile,
+    editProfile,
+    editPreferences,
+    postChangePassword
 }

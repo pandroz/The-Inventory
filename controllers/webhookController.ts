@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { listEvents } from '#services/googleCalendar.js';
 import Event from '#models/event.js';
-import User from '#models/userModel.js';
+import User from '#models/user.js';
 
 import _ from 'lodash';
 

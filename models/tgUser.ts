@@ -1,12 +1,12 @@
 import { Schema, model } from "mongoose";
 
 interface tgUserSchema {
-	telegramId: Number;
-	username: String;
-	firstName: String;
-	lastName: String;
-	isActive: Boolean;
-	hasBlockedBot: Boolean;
+	telegramId: number;
+	username: string;
+	firstName: string;
+	lastName: string;
+	isActive: boolean;
+	hasBlockedBot: boolean;
 	lastActive: Date;
 	createdAt: Date;
 }

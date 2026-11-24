@@ -5,7 +5,7 @@ import { generateToken } from '#middleware/csrf.js';
 import Item from '#models/item.js';
 import ToDo from '#models/todo.js';
 import ShoppingManager from '#models/shoppingManager.js';
-import User from '#models/userModel.js';
+import User from '#models/user.js';
 
 export const getDashboard = async (req:Request, res:Response, next:NextFunction) => {
     const csrfToken = generateToken(req, res);

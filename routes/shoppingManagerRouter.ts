@@ -1,8 +1,7 @@
-const express = require('express');
-
-const shoppingManagerController = require('../controllers/shoppingManager');
-const isAuth = require('../middleware/isAuth');
-const { doubleCsrfProtection } = require('../middleware/csrf');
+import express from 'express';
+import shoppingManagerController from '#controllers/shoppingManagerController.js';
+import { isAuth } from '#middleware/isAuth.js';
+import { doubleCsrfProtection } from '#middleware/csrf.js';
 
 const router = express.Router();
 
@@ -19,4 +18,4 @@ router.post('/update-item', isAuth, doubleCsrfProtection, shoppingManagerControl
 router.post('/send-list', isAuth, doubleCsrfProtection, shoppingManagerController.sendListOnTelegram);
 
 
-module.exports = router;
+export default router;

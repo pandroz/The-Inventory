@@ -1,19 +1,19 @@
 import { Schema, model } from "mongoose";
 
 interface todoSchema {
-	description: String;
-	addDescr: String;
-	done: Boolean;
-	priority: String;
-	category: String;
+	description: string;
+	addDescr: string;
+	done: boolean;
+	priority: string;
+	category: string;
 	completeBy: Date;
-	completedOn: Date;
-	recurringPattern: String;
+	completedOn: Date | null;
+	recurringPattern: string;
 	recurringStartDate: Date;
 	recurringEndDate: Date;
-	remindMe: Boolean;
+	remindMe: boolean;
 	reminderDate: Date;
-	assignedTo: String;
+	assignedTo: string;
 	userId: Schema.Types.ObjectId;
 	createdAt: Date;
 	updated: Date;

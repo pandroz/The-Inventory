@@ -1,8 +1,8 @@
-const express = require('express');
+import express from 'express';
 
-const todoController = require('../controllers/todo');
-const isAuth = require('../middleware/isAuth');
-const { doubleCsrfProtection } = require('../middleware/csrf');
+import todoController from '#controllers/todoController.js';
+import { isAuth } from '#middleware/isAuth.js';
+import { doubleCsrfProtection } from '#middleware/csrf.js';
 
 const router = express.Router();
 
@@ -18,4 +18,4 @@ router.post('/todo-status', isAuth, doubleCsrfProtection, todoController.updateS
 
 router.post('/filter-todos', isAuth, doubleCsrfProtection, todoController.filterTodos);
 
-module.exports = router;
+export default router;

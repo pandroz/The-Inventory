@@ -1,25 +1,30 @@
 import { Schema, model } from "mongoose";
 
 interface itemSchema {
-	name: String;
-	category: String;
-	qty: Number;
-	unit: String;
-	lowStockAlert: Number;
-	buyPriority: Number;
-	storageLocation: String;
-	expirationDate: Date;
-	price: Number;
-	preferredSupplier: String;
-	notes: String;
-	imageUrl: String;
 	userId: Schema.Types.ObjectId;
-	barcode: String;
+	name: string;
+	category: string;
+	qty: number;
+	unit: string;
+	lowStockAlert: number;
+	buyPriority: number;
+	storageLocation: string;
+	expirationDate: Date;
+	price: number;
+	preferredSupplier: string;
+	notes: string;
+	imageUrl: string;
+	barcode: string;
 	updated: Date;
 	createdAt: Date;
 }
 
 const itemSchema = new Schema<itemSchema>({
+	userId: {
+		type: Schema.Types.ObjectId,
+		ref: "User",
+		required: true,
+	},
 	name: {
 		type: String,
 		required: true,
@@ -73,11 +78,7 @@ const itemSchema = new Schema<itemSchema>({
 		required: false,
 		default: "",
 	},
-	userId: {
-		type: Schema.Types.ObjectId,
-		ref: "User",
-		required: true,
-	},
+	
 	barcode: {
 		type: String,
 		required: false,

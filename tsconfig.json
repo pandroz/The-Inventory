@@ -4,10 +4,17 @@
     "outDir": "./dist",
     "rootDir": "./",
     "module": "NodeNext",
-    "moduleResolution": "NodeNext"
+    "moduleResolution": "NodeNext",
+    "strict": true
   },
-  "include": ["**/*.ts"],
-  "exclude": ["dist"],
+  "include": [
+    "**/*.ts",
+    "**/*.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
   
 }
 /*
