@@ -148,7 +148,6 @@ export const postEditItem = (req: Request, res: Response, next: NextFunction) =>
 				item.preferredSupplier = req.body.preferredSupplier;
 				item.notes = req.body.notes;
 				item.imageUrl = req.body.imageUrl;
-				item.updated = new Date();
 				return item.save();
 			}
 		})

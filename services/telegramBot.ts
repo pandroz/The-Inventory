@@ -1,10 +1,12 @@
-const { Telegraf, Telegram } = require('telegraf');
-const { message } = require('telegraf/filters');    
-const _ = require('lodash');
+import { Telegraf, Context } from 'telegraf';
+import { message } from 'telegraf/filters';   
+import _ from 'lodash';
 
-const TelegramBot = require('../controllers/telegramBot');
+import TelegramBot from '#controllers/telegramBotController.js';
 
-const bot = new Telegraf(process.env.TELEGRAM_BOT_TOKEN);
+
+
+const bot = new Telegraf(process.env.TELEGRAM_BOT_TOKEN as string);
 
 // Commands
 bot.command('start', TelegramBot.startBot);
@@ -25,10 +27,9 @@ bot.sendMessageToUser = TelegramBot.sendMessageToUser;
 
 
 // Handle all text messages
-bot.on(message('text'), async (ctx:any) => {
+bot.on(message('text'), async (ctx) => {
     const text = ctx.message.text;
 
-    // Don't echo commands
     if (!text.startsWith('/')) {
         await ctx.reply(`You said: ${text}`);
     }
@@ -50,5 +51,4 @@ bot.on(message('document'), async (ctx:any) => {
 process.once('SIGINT', () => bot.stop('SIGINT'))
 process.once('SIGTERM', () => bot.stop('SIGTERM'))
 
-module.exports = bot;
 export default bot;

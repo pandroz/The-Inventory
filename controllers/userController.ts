@@ -85,7 +85,16 @@ export const editPreferences = (req: RequestWithUser, res: Response, next: NextF
     UserPreferences.findById(req.user?.userPreferences)
         .then(userPref => {
             if (userPref) {
-                userPref.updatePreferences(req.body);
+                let data = {
+                    ...req.body,
+                    "emailNotifications": req.body.emailNotifications === 'on',
+                    "dailyReportSubscription": req.body.dailyReportSubscription === 'on',
+                    "telegramNotifications": req.body.telegramNotifications === 'on',
+                    "todoReminders": req.body.todoReminders === 'on',
+                    "shoppingNotifications": req.body.shoppingNotifications === 'on',
+                    "lowStockAlerts": req.body.lowStockAlerts === 'on',
+                }
+                userPref.updatePreferences(data);
             }
             res.redirect('/profile');
         })
