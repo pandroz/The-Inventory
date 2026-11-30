@@ -1,53 +1,63 @@
-import { Schema, model } from "mongoose";
+import mongoose from "mongoose";
 
-interface shoppingListSchema {
+interface ShoppingListData {
 	itemName: string;
 	itemQty: number;
-	item: Schema.Types.ObjectId;
+	item: mongoose.Types.ObjectId;
 	forceBuy: boolean;
 	isBought: boolean;
-	userId: Schema.Types.ObjectId;
-	createdAt: Date;
-	updatedAt: Date;
+	userId: mongoose.Types.ObjectId;
 }
 
-const shoppingListSchema = new Schema<shoppingListSchema>({
-	itemName: {
-		type: String,
-		required: true,
-	},
-	itemQty: {
-		type: Number,
-		required: true,
-	},
-	item: {
-		type: Schema.Types.ObjectId,
-		ref: "Item",
-	},
-	forceBuy: {
-		type: Boolean,
-		required: false,
-		default: false,
-	},
-	isBought: {
-		type: Boolean,
-		required: false,
-		default: false,
-	},
-	userId: {
-		type: Schema.Types.ObjectId,
-		ref: "User",
-		required: true,
-	},
-	createdAt: {
-		type: Date,
-		required: false,
-		default: Date.now,
-	},
-	updatedAt: {
-		type: Date,
-		required: false,
-	},
-});
+interface UpdateShoppingListData {
+	itemName?: string;
+	itemQty?: number;
+	item?: mongoose.Types.ObjectId;
+	forceBuy?: boolean;
+	isBought?: boolean;
+}
 
-export default model("ShoppingList", shoppingListSchema);
+interface ShoppingListMethods {}
+
+type ShoppingListDocument = mongoose.HydratedDocument<ShoppingListData, ShoppingListMethods>;
+
+type ShoppingListModel = mongoose.Model<ShoppingListData, {}, ShoppingListMethods, {}, ShoppingListDocument>;
+
+const shoppingListSchema = new mongoose.Schema<ShoppingListData, ShoppingListModel, ShoppingListMethods>(
+	{
+		itemName: {
+			type: String,
+			required: true,
+		},
+		itemQty: {
+			type: Number,
+			required: true,
+		},
+		item: {
+			type: mongoose.Schema.Types.ObjectId,
+			ref: "Item",
+		},
+		forceBuy: {
+			type: Boolean,
+			required: false,
+			default: false,
+		},
+		isBought: {
+			type: Boolean,
+			required: false,
+			default: false,
+		},
+		userId: {
+			type: mongoose.Schema.Types.ObjectId,
+			ref: "User",
+			required: true,
+		}
+	},
+	{
+		timestamps: true,
+	}
+);
+
+const ShoppingList = mongoose.model<ShoppingListData, ShoppingListModel>("ShoppingList", shoppingListSchema);
+export default ShoppingList;
+// export default mongoose.model("ShoppingList", shoppingListSchema);

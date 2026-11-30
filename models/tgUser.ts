@@ -1,6 +1,6 @@
-import { Schema, model } from "mongoose";
+import mongoose from "mongoose";
 
-interface tgUserSchema {
+interface TgUserData {
 	telegramId: number;
 	username: string;
 	firstName: string;
@@ -8,36 +8,51 @@ interface tgUserSchema {
 	isActive: boolean;
 	hasBlockedBot: boolean;
 	lastActive: Date;
-	createdAt: Date;
 }
 
-const tgUserSchema = new Schema<tgUserSchema>({
-	telegramId: {
-		type: Number,
-		required: true,
-		unique: true,
-	},
-	username: String,
-	firstName: String,
-	lastName: String,
-	isActive: {
-		type: Boolean,
-		default: true,
-	},
-	hasBlockedBot: {
-		type: Boolean,
-		default: false,
-	},
-	lastActive: {
-		type: Date,
-		default: Date.now,
-	},
-	createdAt: {
-		type: Date,
-		default: Date.now,
-	},
-});
+interface UpdateTgUserData {
+	username?: string;
+	firstName?: string;
+	lastName?: string;
+	isActive?: boolean;
+	hasBlockedBot?: boolean;
+	lastActive?: Date;
+}
 
-// module.exports = model('TgUser', tgUserSchema);
+interface TgUserMethods {}
 
-export default model("TgUser", tgUserSchema);
+type TgUserDocument = mongoose.HydratedDocument<TgUserData, TgUserMethods>;
+
+type TgUserModel = mongoose.Model<TgUserData, {}, TgUserMethods, {}, TgUserDocument> & {};
+
+const tgUserSchema = new mongoose.Schema<TgUserData, TgUserModel, TgUserMethods>(
+	{
+		telegramId: {
+			type: Number,
+			required: true,
+			unique: true,
+		},
+		username: String,
+		firstName: String,
+		lastName: String,
+		isActive: {
+			type: Boolean,
+			default: true,
+		},
+		hasBlockedBot: {
+			type: Boolean,
+			default: false,
+		},
+		lastActive: {
+			type: Date,
+			default: Date.now,
+		},
+	},
+	{
+		timestamps: true,
+	}
+);
+
+const TgUser = mongoose.model<TgUserData, TgUserModel>("TgUser", tgUserSchema);
+export default TgUser;
+// export default model("TgUser", tgUserSchema);

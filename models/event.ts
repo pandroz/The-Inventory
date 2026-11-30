@@ -1,20 +1,4 @@
-import { Schema, model, ObjectId } from "mongoose";
-
-interface eventSchema {
-	userId: Schema.Types.ObjectId;
-	googleEventId: string;
-	calendarId: string;
-	title: string;
-	description: string;
-	location: string;
-	start: timestampData;
-	end: timestampData;
-	isAllDay: boolean;
-	source: dataSource;
-	status: eventStatus;
-	attendees: attendeeData;
-	rawGoogleEvent: Schema.Types.Mixed;
-}
+import mongoose from "mongoose";
 
 interface timestampData {
 	dateTime: Date;
@@ -29,8 +13,8 @@ interface attendeeData {
 }
 
 enum dataSource {
-	app,
-	google,
+	app = "app",
+	google = "google",
 }
 
 enum eventStatus {
@@ -39,10 +23,49 @@ enum eventStatus {
 	cancelled,
 }
 
-const eventSchema = new Schema(
+interface EventData {
+	userId: mongoose.Types.ObjectId;
+	googleEventId: string;
+	calendarId: string;
+	title: string;
+	description: string;
+	location: string;
+	start: timestampData;
+	end: timestampData;
+	isAllDay: boolean;
+	source: string;
+	status: string;
+	attendees: attendeeData;
+	rawGoogleEvent: mongoose.Schema.Types.Mixed;
+}
+
+interface UpdateEventData {
+	googleEventId?: string;
+	calendarId?: string;
+	title?: string;
+	description?: string;
+	location?: string;
+	start?: timestampData;
+	end?: timestampData;
+	isAllDay?: boolean;
+	source?: dataSource;
+	status?: eventStatus;
+	attendees?: attendeeData;
+	rawGoogleEvent?: mongoose.Schema.Types.Mixed;
+}
+
+interface EventMethods {
+	deleteEvent: () => Promise<EventData>;
+};
+
+type EventDocument = mongoose.HydratedDocument<EventData, EventMethods>;
+
+type EventModel = mongoose.Model<EventData, {}, EventMethods, {}, EventDocument> & {};
+
+const eventSchema = new mongoose.Schema<EventData, EventModel, EventMethods>(
 	{
 		userId: {
-			type: Schema.Types.ObjectId,
+			type: mongoose.Schema.Types.ObjectId,
 			ref: "User",
 			required: true,
 			index: true,
@@ -114,7 +137,7 @@ const eventSchema = new Schema(
 		// Store the raw Google event payload as a fallback
 		// so you don't lose any fields you're not explicitly mapping
 		rawGoogleEvent: {
-			type: Schema.Types.Mixed,
+			type: mongoose.Schema.Types.Mixed,
 		},
 	},
 	{
@@ -136,8 +159,10 @@ eventSchema.pre("validate", function (next) {
 // Quickly find all events for a user sorted by start date
 eventSchema.index({ userId: 1, "start.dateTime": 1 });
 
-eventSchema.methods.deleteEvent = async function () {
+eventSchema.method("deleteEvent", async function () {
 	return await this.model("Event").deleteOne({ _id: this._id });
-};
+});
 
-export default model("Event", eventSchema);
+const Event = mongoose.model<EventData, EventModel>("Event", eventSchema);
+export default Event;
+// export default mongoose.model("Event", eventSchema);

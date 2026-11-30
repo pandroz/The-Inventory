@@ -1,7 +1,8 @@
 import mongoose from "mongoose";
+import { isTemplateMiddleOrTail } from "typescript/unstable/ast";
 
 interface ItemData {
-	userId: mongoose.Schema.Types.ObjectId;
+	userId: mongoose.Types.ObjectId;
 	name: string;
 	category: string;
 	qty: number;
@@ -15,15 +16,31 @@ interface ItemData {
 	notes: string;
 	imageUrl: string;
 	barcode: string;
-	updatedAt: Date;
-	createdAt: Date;
+}
+
+interface UpdateItemData {
+	name?: string;
+	category?: string;
+	qty?: number;
+	unit?: string;
+	lowStockAlert?: number;
+	buyPriority?: number;
+	storageLocation?: string;
+	expirationDate?: Date;
+	price?: number;
+	preferredSupplier?: string;
+	notes?: string;
+	imageUrl?: string;
+	barcode?: string;
 }
 
 interface ItemMethods {}
 
 type ItemDocument = mongoose.HydratedDocument<ItemData, ItemMethods>;
 
-const itemSchema = new mongoose.Schema<ItemData, mongoose.Model<ItemData, {}, ItemMethods>, ItemMethods>(
+type ItemModel = mongoose.Model<ItemData, {}, ItemMethods, {}, ItemDocument> & {};
+
+const itemSchema = new mongoose.Schema<ItemData, ItemModel, ItemMethods>(
 	{
 		userId: {
 			type: mongoose.Schema.Types.ObjectId,
@@ -94,4 +111,7 @@ const itemSchema = new mongoose.Schema<ItemData, mongoose.Model<ItemData, {}, It
 	},
 );
 
-export default mongoose.model("Item", itemSchema);
+
+const Item = mongoose.model<ItemData, ItemModel>("Item", itemSchema);
+export default Item;
+// export default mongoose.model("Item", itemSchema);

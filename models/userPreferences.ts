@@ -1,8 +1,8 @@
 import mongoose from "mongoose";
 
 interface UserPreferencesData {
-	userId: mongoose.Schema.Types.ObjectId;
-	language: string;
+	userId: mongoose.Types.ObjectId;
+	language: string | null;
 	dailyReportSubscription: boolean;
 	telegramNotifications: boolean;
 	emailNotifications: boolean;
@@ -10,66 +10,75 @@ interface UserPreferencesData {
 	shoppingNotifications: boolean;
 	lowStockAlerts: boolean;
 	theme: string;
-	updatedAt: Date;
+}
+
+interface UpdateUserPreferences {
+	language?: string;
+	dailyReportSubscription?: boolean;
+	telegramNotifications?: boolean;
+	emailNotifications?: boolean;
+	todoReminders?: boolean;
+	shoppingNotifications?: boolean;
+	lowStockAlerts?: boolean;
+	theme?: string;
 }
 
 interface UserPreferencesMethods {
-	updatePreferences: (preferences: Partial<UserPreferencesData>) => Promise<UserPreferencesData | null>;
+	updatePreferences: (preferences: UpdateUserPreferences) => Promise<UserPreferencesData | null>;
 }
 
 type UserPreferencesDocument = mongoose.HydratedDocument<UserPreferencesData, UserPreferencesMethods>;
 
-const userPreferencesSchema = new mongoose.Schema<
-	UserPreferencesData,
-	mongoose.Model<UserPreferencesData, {}, UserPreferencesMethods>,
-	UserPreferencesMethods
->({
-	userId: {
-		type: mongoose.Schema.Types.ObjectId,
-		ref: "User",
-		required: true,
-		unique: true,
-		index: true,
-	},
-	language: {
-		type: String,
-		default: "it",
-	},
-	dailyReportSubscription: {
-		type: Boolean,
-		default: false,
-	},
-	telegramNotifications: {
-		type: Boolean,
-		default: false,
-	},
-	emailNotifications: {
-		type: Boolean,
-		default: false,
-	},
-	todoReminders: {
-		type: Boolean,
-		default: false,
-	},
-	shoppingNotifications: {
-		type: Boolean,
-		default: false,
-	},
-	lowStockAlerts: {
-		type: Boolean,
-		default: false,
-	},
-	theme: {
-		type: String,
-		default: "light",
-	},
-	updatedAt: {
-		type: Date,
-		default: Date.now,
-	},
-});
+type UserPreferencesModel = mongoose.Model<UserPreferencesData, {}, UserPreferencesMethods, {}, UserPreferencesDocument> & {};
 
-userPreferencesSchema.method("updatePreferences", async function (this: UserPreferencesDocument, preferences: Partial<UserPreferencesData>) {
+const userPreferencesSchema = new mongoose.Schema<UserPreferencesData, UserPreferencesModel, UserPreferencesMethods>(
+	{
+		userId: {
+			type: mongoose.Schema.Types.ObjectId,
+			ref: "User",
+			required: true,
+			unique: true,
+			index: true,
+		},
+		language: {
+			type: String,
+			default: "it",
+		},
+		dailyReportSubscription: {
+			type: Boolean,
+			default: false,
+		},
+		telegramNotifications: {
+			type: Boolean,
+			default: false,
+		},
+		emailNotifications: {
+			type: Boolean,
+			default: false,
+		},
+		todoReminders: {
+			type: Boolean,
+			default: false,
+		},
+		shoppingNotifications: {
+			type: Boolean,
+			default: false,
+		},
+		lowStockAlerts: {
+			type: Boolean,
+			default: false,
+		},
+		theme: {
+			type: String,
+			default: "light",
+		},
+	},
+	{
+		timestamps: true,
+	},
+);
+
+userPreferencesSchema.method("updatePreferences", async function (this: UserPreferencesDocument, preferences: UpdateUserPreferences) {
 	const {
 		language,
 		emailNotifications,
@@ -90,13 +99,9 @@ userPreferencesSchema.method("updatePreferences", async function (this: UserPref
 	this.lowStockAlerts = lowStockAlerts ?? this.lowStockAlerts;
 	this.theme = theme ?? this.theme;
 
-	this.updatedAt = new Date(Date.now());
 	return this.save();
 });
 
-// module.exports = model('UserPreferences', userSchema);
-const UserPreferences = mongoose.model<UserPreferencesData, mongoose.Model<UserPreferencesData, {}, UserPreferencesMethods>>(
-	"UserPreferences",
-	userPreferencesSchema,
-);
+const UserPreferences = mongoose.model<UserPreferencesData, UserPreferencesModel>("UserPreferences", userPreferencesSchema);
 export default UserPreferences;
+// module.exports = model('UserPreferences', userSchema);
