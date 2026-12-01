@@ -54,5 +54,6 @@ const tgUserSchema = new mongoose.Schema<TgUserData, TgUserModel, TgUserMethods>
 );
 
 const TgUser = mongoose.model<TgUserData, TgUserModel>("TgUser", tgUserSchema);
+export type { TgUserData, UpdateTgUserData, TgUserDocument, TgUserModel };
 export default TgUser;
 // export default model("TgUser", tgUserSchema);

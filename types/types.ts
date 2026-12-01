@@ -9,12 +9,3 @@ declare module "express-session" {
         userId?: string;
     }
 }
-
-
-declare module "express" {
-    interface Request {
-        user?: {
-            _id?: mongoose.Types.ObjectId;
-        }
-    }
-}

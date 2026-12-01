@@ -49,11 +49,11 @@ interface UpdateUserData {
 
 interface UserMethods {
 	setActiveStatus: (activeStatus: boolean) => Promise<UserData>;
-	blockUser: () => Promise<UserData>;
-	unblockUser: () => Promise<UserData>;
-	deleteUser: () => Promise<UserData>;
-	restoreUser: () => Promise<UserData>;
-	verifyUser: () => Promise<UserData>;
+	blockUser: () => Promise<UserDocument>;
+	unblockUser: () => Promise<UserDocument>;
+	deleteUser: () => Promise<UserDocument>;
+	restoreUser: () => Promise<UserDocument>;
+	verifyUser: () => Promise<UserDocument>;
 	updateUser(data: UpdateUserData): Promise<UserDocument>;
 }
 
@@ -244,5 +244,6 @@ userSchema.statics.clearTokens = function (userId) {
 };
 
 const User = mongoose.model<UserData, UserModel>("User", userSchema);
+export type { UserData, UpdateUserData, UserDocument, UserModel };
 export default User;
 // export default mongoose.model<userSchema>('User', userSchema) as userModel;

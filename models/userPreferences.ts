@@ -12,7 +12,7 @@ interface UserPreferencesData {
 	theme: string;
 }
 
-interface UpdateUserPreferences {
+interface UpdateUserPreferencesData {
 	language?: string;
 	dailyReportSubscription?: boolean;
 	telegramNotifications?: boolean;
@@ -24,7 +24,7 @@ interface UpdateUserPreferences {
 }
 
 interface UserPreferencesMethods {
-	updatePreferences: (preferences: UpdateUserPreferences) => Promise<UserPreferencesData | null>;
+	updatePreferences: (preferences: UpdateUserPreferencesData) => Promise<UserPreferencesDocument | null>;
 }
 
 type UserPreferencesDocument = mongoose.HydratedDocument<UserPreferencesData, UserPreferencesMethods>;
@@ -78,7 +78,7 @@ const userPreferencesSchema = new mongoose.Schema<UserPreferencesData, UserPrefe
 	},
 );
 
-userPreferencesSchema.method("updatePreferences", async function (this: UserPreferencesDocument, preferences: UpdateUserPreferences) {
+userPreferencesSchema.method("updatePreferences", async function (this: UserPreferencesDocument, preferences: UpdateUserPreferencesData) {
 	const {
 		language,
 		emailNotifications,
@@ -103,5 +103,6 @@ userPreferencesSchema.method("updatePreferences", async function (this: UserPref
 });
 
 const UserPreferences = mongoose.model<UserPreferencesData, UserPreferencesModel>("UserPreferences", userPreferencesSchema);
+export type { UserPreferencesData, UpdateUserPreferencesData, UserPreferencesDocument, UserPreferencesModel };
 export default UserPreferences;
 // module.exports = model('UserPreferences', userSchema);

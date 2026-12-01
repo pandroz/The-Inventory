@@ -59,5 +59,6 @@ const shoppingListSchema = new mongoose.Schema<ShoppingListData, ShoppingListMod
 );
 
 const ShoppingList = mongoose.model<ShoppingListData, ShoppingListModel>("ShoppingList", shoppingListSchema);
+export type { ShoppingListData, UpdateShoppingListData, ShoppingListDocument, ShoppingListModel };
 export default ShoppingList;
 // export default mongoose.model("ShoppingList", shoppingListSchema);

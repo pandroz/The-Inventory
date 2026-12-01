@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-import { isTemplateMiddleOrTail } from "typescript/unstable/ast";
 
 interface ItemData {
 	userId: mongoose.Types.ObjectId;
@@ -113,5 +112,6 @@ const itemSchema = new mongoose.Schema<ItemData, ItemModel, ItemMethods>(
 
 
 const Item = mongoose.model<ItemData, ItemModel>("Item", itemSchema);
+export type { ItemData, UpdateItemData, ItemDocument, ItemModel };
 export default Item;
 // export default mongoose.model("Item", itemSchema);

@@ -17,7 +17,7 @@ interface TodoData {
 	userId: mongoose.Types.ObjectId;
 }
 
-interface UpdateToDoData {
+interface UpdateTodoData {
 	description?: string;
 	addDescr?: string | null;
 	done?: boolean;
@@ -33,16 +33,16 @@ interface UpdateToDoData {
 	assignedTo?: string | null;
 }
 
-interface ToDoMethods {
+interface TodoMethods {
 	
 }
 
-type ToDoDocument = mongoose.HydratedDocument<TodoData, ToDoMethods>;
+type TodoDocument = mongoose.HydratedDocument<TodoData, TodoMethods>;
 
-type ToDoModel = mongoose.Model<TodoData, {}, ToDoMethods, {}, ToDoDocument> & {
+type TodoModel = mongoose.Model<TodoData, {}, TodoMethods, {}, TodoDocument> & {
 };
 
-const todoSchema = new mongoose.Schema<TodoData, ToDoModel, ToDoMethods>(
+const todoSchema = new mongoose.Schema<TodoData, TodoModel, TodoMethods>(
 	{
 		description: {
 			type: String,
@@ -113,6 +113,7 @@ const todoSchema = new mongoose.Schema<TodoData, ToDoModel, ToDoMethods>(
 	}
 );
 
-const ToDo = mongoose.model<TodoData, ToDoModel>("ToDo", todoSchema);
+const ToDo = mongoose.model<TodoData, TodoModel>("ToDo", todoSchema);
+export type { TodoData, UpdateTodoData, TodoDocument, TodoModel };
 export default ToDo;
 // export default model("Todo", todoSchema);

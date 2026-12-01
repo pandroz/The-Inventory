@@ -1,15 +1,17 @@
 import mongoose from "mongoose";
 
 interface timestampData {
-	dateTime: Date;
-	date: string;
+	dateTime?: Date;
+	date?: string;
 	timeZone: string;
 }
 
+type attendeeResponseStatus = "accepted" | "declined" | "tentative" | "needsAction";
+
 interface attendeeData {
-	email: { type: String };
-	displayName: { type: String };
-	responseStatus: [string];
+	email: string;
+	displayName?: string;
+	responseStatus: attendeeResponseStatus;
 }
 
 enum dataSource {
@@ -18,9 +20,9 @@ enum dataSource {
 }
 
 enum eventStatus {
-	confirmed,
-	tentative,
-	cancelled,
+	confirmed = "confirmed",
+	tentative = "tentative",
+	cancelled = "cancelled",
 }
 
 interface EventData {
@@ -35,7 +37,7 @@ interface EventData {
 	isAllDay: boolean;
 	source: string;
 	status: string;
-	attendees: attendeeData;
+	attendees: attendeeData[];
 	rawGoogleEvent: mongoose.Schema.Types.Mixed;
 }
 
@@ -50,12 +52,12 @@ interface UpdateEventData {
 	isAllDay?: boolean;
 	source?: dataSource;
 	status?: eventStatus;
-	attendees?: attendeeData;
+	attendees?: attendeeData[];
 	rawGoogleEvent?: mongoose.Schema.Types.Mixed;
 }
 
 interface EventMethods {
-	deleteEvent: () => Promise<EventData>;
+	deleteEvent: () => Promise<mongoose.mongo.DeleteResult>;
 };
 
 type EventDocument = mongoose.HydratedDocument<EventData, EventMethods>;
@@ -146,7 +148,7 @@ const eventSchema = new mongoose.Schema<EventData, EventModel, EventMethods>(
 );
 
 // Validation to ensure all-day events have date fields and timed events have dateTime fields
-eventSchema.pre("validate", function (next) {
+eventSchema.pre("validate", function () {
 	if (this.isAllDay) {
 		if (!this.start?.date) throw new Error("[Event Validation] All-day events must have a start.date");
 		if (!this.end?.date) throw new Error("[Event Validation] All-day events must have an end.date");
@@ -164,5 +166,6 @@ eventSchema.method("deleteEvent", async function () {
 });
 
 const Event = mongoose.model<EventData, EventModel>("Event", eventSchema);
+export type { EventData, UpdateEventData, EventDocument, EventModel, attendeeData };
 export default Event;
 // export default mongoose.model("Event", eventSchema);
